@@ -1,0 +1,49 @@
+RUNNING THE HYDRAULIC DESIGN SYSTEM
+===================================
+
+Everything runs in the terminal and prints what each agent was asked and what
+it answered.  Use the .venv interpreter in this folder.
+
+  .venv\Scripts\python run_design.py --benchmark 6
+      One benchmark problem, end to end.
+
+  .venv\Scripts\python run_design.py --benchmark all
+      All 22 problems, followed by a pass/fail scoreboard.
+
+  .venv\Scripts\python run_design.py --benchmark 4,9,14 --out runs/experiment-1
+      A subset, with artifacts written where you choose.
+
+  .venv\Scripts\python run_design.py --query "design a ..." --interactive
+      A free-text machine description; you answer the critic's questions yourself.
+
+  .venv\Scripts\python run_design.py --benchmark 9 -vv
+      Dump the FULL prompt and the full JSON of every agent call.
+
+  .venv\Scripts\python run_design.py --deterministic all
+      Physics only, from hand-built fixtures.  No API key, no model calls.
+
+Useful flags
+  --no-research   skip the web-research fan-out entirely (faster, no Tavily calls)
+  -q              stage headings and the final result only
+  --plain         no colour (use when piping to a file)
+  --no-artifacts  do not write anything to disk
+
+Artifacts land in runs/<timestamp>/b<NN>/:
+  transcript.log     the whole run, colour-free
+  agent_calls.json   the exact prompt and parsed answer of every agent call
+  0N_*.json          one file per pipeline stage
+  report.md          the formatted design report
+  ../summary.md      the scoreboard for a multi-problem run
+
+First-time setup
+  .venv\Scripts\python scripts\check_models.py
+      Probes the gateway and prints which deployments answer AND support strict
+      structured output.  Put the one you want in .env:
+          HYDRAULIC_LLM_DEPLOYMENT=<name>
+      Per-node overrides are also read, e.g. HYDRAULIC_LLM_DEPLOYMENT_PLANNER.
+
+Tests
+  .venv\Scripts\python -m pytest -q
+
+The FastAPI backend and the Vite frontend are unchanged and still work; see
+.vscode/tasks.json ("App: Start backend and frontend").

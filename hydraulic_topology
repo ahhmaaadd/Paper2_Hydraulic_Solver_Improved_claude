@@ -1,0 +1,16 @@
+digraph {
+	rankdir=LR
+	tank [label=Tank]
+	pump [label="Fixed Pump"]
+	rv [label="Relief Valve
+160 bar"]
+	dcv [label="4/3 DCV"]
+	cyl [label="Double-acting
+Cylinder"]
+	tank -> pump [label=suction]
+	pump -> dcv [label="P line"]
+	pump -> rv [label=pressure]
+	rv -> tank [label=return]
+	dcv -> cyl [label="A/B lines"]
+	dcv -> tank [label="T line"]
+}

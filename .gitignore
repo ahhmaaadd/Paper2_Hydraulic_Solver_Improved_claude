@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.idea/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
+logs/
+runs/
+runs_all.log
